@@ -96,9 +96,9 @@ div
     input#visa(type='radio', name='payment-method', value='card',
     onclick='show1();mark(this)')
     label.drinkcard-cc.visa(for='visa')
-´´´
+```
 Thereafter we built two labels to include clickable icons with the possibility to change its color once the customer picked his preferred payment method. For this purpose, we wrapped the individual elements in specific classes. Responsible for greying out the non-selected icon is mainly the function ‘input: active {opacity: 0.9}’ and ‘input: checked’. Also, we filled within the class ‘drinkcard-cc’ the values for the attribute ‘filter’ with ‘brightness(1) grayscale(1) opacity(0.5)’. With the attribute ‘display: inline-block’ we achieved to bring both labels in one line remaining them clickable.
-´´´
+```
 .cc-selector input:active +.drinkcard-cc{opacity: .9;}
 .cc-selector input:checked +.drinkcard-cc{
     -webkit-filter: none;
@@ -124,7 +124,7 @@ Thereafter we built two labels to include clickable icons with the possibility t
        -moz-filter: brightness(1) grayscale(1) opacity(.5);
             filter: brightness(1) grayscale(1) opacity(.5);
 }
-´´´
+```
 Now, it was time to head for the major difficulty, to show a separate input form once the customer selects the Visa payment option. The additional input form should be supposed to collect the credit card details for further processing of the payment. Our first task was to create a function via JavaScript that allows us to show a ‘div’ as soon as the user triggers an event. In this case the event was clicking the button of either payment method. We gave the container the ID ‘show-me’. So, the whole process works as follows. When the customers clicks on the payment option ‘PayPal’ the function ‘document.getElementByID(‘show-me’).style.display=’none ’ will be executed which results in making the div ‘show-me’ with the credit card form practically invisible hence we changed the attribute ‘display’  from default to none.   In contrast, selecting the option ‘Visa’ the function ‘document.getElementByID(‘show-me’).style.display=’block’ will be executed resulting in displaying the div normally.
 ```
 function show1(){
@@ -147,7 +147,7 @@ Now, with the attribute ‘clear: both’ you indicate that both sides of the el
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/floatRight.PNG)
 
 Furthermore, we added some select-elements for the expiry date of the credit card. The implementation was quite easy.  We added them to the formatting-classes ‘input-group’ and ‘columnOneThird’ for the general adjustment mentioned above, and after that, included all appropriate options. In addition, we integrated a placeholder by means of another option with the label ‘Monat’ and ‘Jahr’, and assigned different attributes you can see below to let them act as a placeholder. In fact, the placeholder option has no value that could be passed to the backend, the selection is disabled and finally, to fulfill the function as a label as well, the option is preselected.
-´´´
+```
 .columnOneThird2.input-group
     select
       option(value='', disabled='', selected='') Monat
@@ -163,7 +163,7 @@ Furthermore, we added some select-elements for the expiry date of the credit car
       option(value='10') Oktober
       option(value='11') November
       option(value='12') Dezember
-´´´
+```
 In order to finish the design of this view we had to solve one last issue. The selection of two different payment methods implies two different links for the further processing of the payment, too. One solution could have been to write a JavaScript, to change the link for further processing with an ‘if-then logic’. But we chose another solution.  Due to the fact, that we implemented two completely separate buttons, we could customize each of them freely. We simply appended the attribute ‘formaction’ to the button of the ‘show-me’ div (for the payment via credit card) and set the value to ‘/jakobsURL’. As soon as the user clicks on the button, he gets redirected to the URL for the credit card payment instead of the URL linked with PayPal.
 The result of the form for the credit card details you can see below.
 
