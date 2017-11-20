@@ -4,7 +4,8 @@ The first view during the paying process is generally a form, which collects the
 
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/homepage.png)
 
-On the top is a button to toggle the background connected with a piece a JavaScript. The intention of the button is to switch the background once the user clicks on it from a fancy light-hearted layout to a more discreet layout with the logo of the Ernst-Abbe-Hochschule Jena. …
+### Toggling the Background
+On top is a button to toggle the background connected with a piece a JavaScript. The intention of the button is to switch the background once the user clicks on it from a fancy light-hearted layout to a more discreet layout with the logo of the Ernst-Abbe-Hochschule Jena. …
 We gave the button a unique style with CSS including a ‘:hover’-function to dynamically change the color and the opacity of it as you can see in the code snippet below.
 ```
 #btnback {
@@ -19,6 +20,7 @@ We gave the button a unique style with CSS including a ‘:hover’-function to 
   border: 1px solid #66b40a;
 }
 ```
+### Background Container with Input-Fields
 The next step was to create a ‘container’ consisting of a form, where the customer needs to fill in his personal information like first- and last, name, address, city code and the obtained order-ID. So, we built numerous input fields each for one information. Also, we added various effects to these input fields. At first, we imported several suiting icons and appended them to the beginning of the input line. If you click on a field, the icon changes its color. Then, we built a specific logic for the input fields. As a result, the customer can only type letters in the ‘name’-field and only five digits in the ‘city code’-field, for example. If the customer tries to make a wrong input like ‘Arnold 666’ or a non-existing city code like ‘8008135’ he gets an error message and the icon turns red like it does, when he forgets to fill in some required information. A code snippet from the input fields and how we realized the color changes in CSS, you’ll find enclosed.
 ```
 .container
@@ -62,6 +64,7 @@ The second view was much more difficult to implement. The intention was to build
 
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/overviewpage.png)
 
+### Creating a Table including the Order Details
 Constructing the table did not actually constitute a problem for our advanced programming skills. We created a table with two rows, one labelled ‘Zutat’ and the other one ‘Preis’. In the different columns we included the variables from the database for the different ingredients and the related prices. In a last step we injected the price in total and styled the table appropriately.
 ```
 .container
@@ -83,6 +86,7 @@ Constructing the table did not actually constitute a problem for our advanced pr
               td
                 span #{pricejuice}
 ```
+### Selection of Payment Methods 
 The main difficulty now was to realize the radio selection of the payment methods. If the payment method ‘PayPal’ is selected, the customer should be directly navigated to PayPal by clicking the button just positioned below. Otherwise, if he chooses to square up the account with his credit card, there must appear an input form for the credit card details and by clicking on the mentioned button the user should be redirected to the payment service of his credit card provider.
 
 To begin with, we inserted two radio input fields representing the various kinds of payment.  The decision for radio inputs is based on the fact, that the customer must decide which of the methods he would like to choose but he can only choose either one. We assigned numerous values to the fields. Aside the type ‘radio’, we determined values of the respective method, preselected the PayPal payment with ‘checked=true’ and attached the execution of a JavaScript function I will explain later on. 
@@ -125,6 +129,7 @@ Thereafter we built two labels to include clickable icons with the possibility t
             filter: brightness(1) grayscale(1) opacity(.5);
 }
 ```
+### Additional Input-Form for Credit Card Details
 Now, it was time to head for the major difficulty, to show a separate input form once the customer selects the Visa payment option. The additional input form should be supposed to collect the credit card details for further processing of the payment. Our first task was to create a function via JavaScript that allows us to show a ‘div’ as soon as the user triggers an event. In this case the event was clicking the button of either payment method. We gave the container the ID ‘show-me’. So, the whole process works as follows. When the customers clicks on the payment option ‘PayPal’ the function ‘document.getElementByID(‘show-me’).style.display=’none ’ will be executed which results in making the div ‘show-me’ with the credit card form practically invisible hence we changed the attribute ‘display’  from default to none.   In contrast, selecting the option ‘Visa’ the function ‘document.getElementByID(‘show-me’).style.display=’block’ will be executed resulting in displaying the div normally.
 ```
 function show1(){
@@ -167,12 +172,15 @@ Furthermore, we added some select-elements for the expiry date of the credit car
 In order to finish the design of this view we had to solve one last issue. The selection of two different payment methods implies two different links for the further processing of the payment, too. One solution could have been to write a JavaScript, to change the link for further processing with an ‘if-then logic’. But we chose another solution.  Due to the fact, that we implemented two completely separate buttons, we could customize each of them freely. We simply appended the attribute ‘formaction’ to the button of the ‘show-me’ div (for the payment via credit card) and set the value to ‘/jakobsURL’. As soon as the user clicks on the button, he gets redirected to the URL for the credit card payment instead of the URL linked with PayPal.
 The result of the form for the credit card details you can see below.
 
-## Payment Success/ Fail (View 3 & 4)
+## Payment Success (View 3)
 Of course, we had to create two more views: one for the confirmation of the successful payment and another one to inform the customer that something went wrong during the payment process. At the same time, we wanted to keep both views purposely simple.
+
+### Background Container
 To begin with the view ‘Payment Success’, we created a container similar to the ones designed before, included the heading with ‘h1 <u>I4.0 Paymentservice</u>’, added an information text beneath and lastly, we embedded a smoothly appearing animation with a check-mark.
 
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/box.PNG)
 
+### Embedding Animations via SVG
 As you might expect, embedding an animation in an html/ pug document with CSS can be quite complex. At this point, the image format for vector graphics SVG came into play. SVG is the abbreviation of Scalable Vector graphics and is commonly used for embedding pictures and animations via HTML. 
 The positive thing about SVG is that it can be edited with any text editor and, regarding the graphics, they don’t lose quality if they are resized or zoomed.
 An interesting attribute for this purpose is the ‘viewbox’. It allows us to shrink or stretch the SVG element and hence, define the position and size of the element. The syntax is as follows: ‘viewBox = <min-x> <min-y> <width> <height>’. In our specific case, it worked out with the values ‘viewBox = 0  0 130.2 130.2’. It should be noted that this property represents the coordinates of the minimum/ maximum displayed coordinates, that is the reason why the more you increase the number of the height/ width the smaller the element positioned within gets.
@@ -180,6 +188,7 @@ For the animation of the check-mark we used a template (Source: https://codepen.
 
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/success.PNG)
 
+## Payment Fail (View 4)
 Except the information text and the animation, we styled the view ‘Payment Fail’ in the same way. We replaced the text with an information that something went wrong during the payment process and the animated check-mark with a suitable cross. While the class for the surrounding circle is the same, we realized the positioning for the animated lines of the cross in another way.  This time the coordinates ‘x1’, ‘x2’, ‘y1’ and ‘y2’ have been attached as an attribute. So, now each line has those four coordinates. The purpose is that always one part of the coordinate pairs (‘[…]1’) defines the beginning of the line whereas the other part (‘[…]2’) indicates the end of the line.
 
 ![](https://github.com/Zyzz53/Payment-Service/blob/master/public/images/fail.PNG)
